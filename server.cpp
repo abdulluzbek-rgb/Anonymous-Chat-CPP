@@ -46,7 +46,7 @@ int main() {
 
     cout << "\033[1;33m[*] Anonymous 1 is online. Waiting for Anonymous 2...\033[0m" << endl;
     client_sock = accept(s, (struct sockaddr *)&client, &c);
-    cout << "\033[1;32m[+] Anonymous 2 joined the encrypted channel.\033[0m" << endl;
+    cout << "\033[1;32m[+] Anonymous 2 joined the chat.\033[0m" << endl;
 
     // Launch receiving thread (Asynchronous)
     thread receive_thread(receive_messages, client_sock);
