@@ -1,30 +1,61 @@
-# Anonymous Multithreaded Chat System 🚀
+# Anonymous Multithreaded Chat (C++ / WinSock2) 💬
 
-A high-performance, real-time chat application built using **C++16** and **WinSock2**. This project demonstrates the implementation of a server-client architecture capable of handling multiple connections simultaneously using multithreading.
+A real-time, two-user console chat for Windows built with **C++17**, **WinSock2** and **`std::thread`**.
+One side runs as the server (*Anonymous 1*), the other connects as the client (*Anonymous 2*), and both can send and receive messages at the same time.
 
-## 🌟 Features
-* **Asynchronous Communication:** Uses `std::thread` to handle sending and receiving messages without blocking the UI.
-* **Socket Programming:** Built on top of Windows Sockets (WSA) for reliable local/network communication.
-* **Anonymous Identity:** Simple, clean console-based UI where users are identified as "Anonymous".
-* **Modern C++:** Compiled using GCC 16.1 (UCRT64) with the latest standards.
+## ✨ Features
+- **Full-duplex messaging** – a background `std::thread` receives messages while the main thread sends, so typing never blocks incoming text.
+- **TCP sockets with WinSock2** – server listens on port `5555`, client connects to `127.0.0.1:5555` by default.
+- **Colored console UI** – ANSI colors distinguish *You* and the other user.
+- **Clean exit** – type `exit` to close the connection; the other side is notified when the connection drops.
 
 ## 🛠️ Built With
-* [C++](https://isocpp.org/) - Programming Language
-* [MSYS2](https://www.msys2.org/) - Software Distribution and Building Platform
-* [MinGW-w64](https://www.mingw-w64.org/) - GCC for Windows
+- C++17
+- WinSock2 (`ws2_32`)
+- MinGW-w64 / MSYS2 (GCC)
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-* Windows OS
-* GCC/G++ Compiler (Version 13+ recommended)
+- Windows 10 / 11
+- GCC (MinGW-w64 via MSYS2) or any compiler that supports C++17
 
-### Compilation
-To compile the server and client files, run the following commands in your terminal:
-
+### Compile
 ```bash
-# Compile Server
-g++ server.cpp -o server.exe -lws2_32
+g++ -std=c++17 server.cpp -o server.exe -lws2_32
+g++ -std=c++17 client.cpp -o client.exe -lws2_32
+```
 
-# Compile Client
-g++ client.cpp -o client.exe -lws2_32
+### Run
+1. Start the server first:
+   ```bash
+   server.exe
+   ```
+2. In a second terminal, start the client:
+   ```bash
+   client.exe
+   ```
+3. Type messages in either window. Type `exit` to quit.
+
+> To chat between two computers on the same network, change `127.0.0.1` in `client.cpp` to the server's IP address and allow port `5555` in Windows Firewall.
+
+## 📁 Project Structure
+```
+├── server.cpp   # Anonymous 1 – listens on port 5555 and accepts one client
+├── client.cpp   # Anonymous 2 – connects to the server
+├── LICENSE
+└── README.md
+```
+
+## ⚠️ Limitations
+- Supports **one client per server** (a 1-to-1 chat).
+- Messages are sent as **plain text** – there is no encryption, so use it only on trusted networks.
+- Windows only (WinSock2).
+
+## 🗺️ Possible Improvements
+- Accept multiple clients (one thread per client) and broadcast messages
+- Add TLS encryption (e.g. OpenSSL / Schannel)
+- Usernames and timestamps
+
+## 📄 License
+This project is licensed under the [MIT License](LICENSE).
