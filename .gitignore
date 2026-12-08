@@ -1,0 +1,7 @@
+# Editor settings
+.vscode/
+
+# Build output
+*.exe
+*.o
+*.obj
