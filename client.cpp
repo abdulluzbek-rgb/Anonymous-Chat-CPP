@@ -42,7 +42,7 @@ int main() {
         return 1;
     }
 
-    cout << "\033[1;36m--- Encrypted Channel Established ---\033[0m" << endl;
+    cout << "\033[1;36m--- Connected to Anonymous 1 ---\033[0m" << endl;
 
     // Start a thread to handle incoming data separately
     thread receive_thread(receive_messages, s);
